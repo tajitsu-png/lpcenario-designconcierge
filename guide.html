@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使い方ガイド｜LPシナリオAI設計コンシェルジュ</title>
+<meta name="description" content="PDLモデルに基づくLP構成・ファーストビュー提案アプリ「LPシナリオAI設計コンシェルジュ」の概要と使い方を解説します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/guide.css">
+</head>
+<body class="guide-body">
+
+<header class="app-header guide-header">
+  <div class="brand">
+    <i class="fa-solid fa-layer-group"></i>
+    <div>
+      <h1>LPシナリオAI設計コンシェルジュ</h1>
+      <p class="subtitle">使い方ガイド｜PDLモデルで作るランディングページ構成＆ファーストビュー提案アプリ</p>
+    </div>
+  </div>
+  <a href="index.html" class="btn btn-primary guide-cta"><i class="fa-solid fa-rocket"></i> アプリを開く</a>
+</header>
+
+<main id="guide-shell">
+
+  <!-- Hero -->
+  <section class="guide-hero">
+    <div class="guide-hero-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> LP戦略設計を「型」で再現可能にする</div>
+    <h2>なぜLPは「デザイン」ではなく「シナリオ」で決まるのか</h2>
+    <p>
+      LPの成約率を左右するのは見栄えではなく、「誰に・何を・どの順番で伝えるか」という論理設計（シナリオ）です。
+      本アプリは、成約率を最大化する論理モデル<strong>「PDLモデル」</strong>に基づき、
+      ヒアリングから構成ドキュメント・ワイヤーフレームまでを一気通貫でガイドする業務支援ツールです。
+    </p>
+  </section>
+
+  <!-- What is this app -->
+  <section class="panel guide-panel">
+    <h2><i class="fa-solid fa-circle-info"></i> このアプリは何をしてくれるのか</h2>
+    <p class="panel-desc">マーケターとデザイナーの「認識のズレ」をなくし、根拠に基づいたLP企画を誰でも再現できるようにします。</p>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <h3>PDLモデルでLPの方向性を診断</h3>
+        <p>ヒアリング内容から、商品・サービスが「Pモデル（悩み解決）」「Dモデル（欲求充足）」「Lモデル（潜在需要・比較検討）」のどれに当たるかをAIが根拠付きで提案します。</p>
+      </div>
+      <div class="value-card">
+        <i class="fa-solid fa-file-lines"></i>
+        <h3>LP構成戦略ドキュメントを自動生成</h3>
+        <p>採用モデルに基づく心理プロセス・セクション構成・設計チェックリスト・キャッチフレーズ案を、実務にそのまま使える形式でまとめます。</p>
+      </div>
+      <div class="value-card">
+        <i class="fa-solid fa-object-group"></i>
+        <h3>ワイヤーフレームを可視化</h3>
+        <p>構成ドキュメントの内容を、そのままHTMLのワイヤーフレームとして可視化。承認後はPNG画像として出力し、デザイナーへそのまま共有できます。</p>
+      </div>
+      <div class="value-card">
+        <i class="fa-solid fa-floppy-disk"></i>
+        <h3>プロジェクトを保存・再開</h3>
+        <p>ヒアリングから完成までの進行状況をいつでも保存し、後日続きから再開できます。複数の案件を並行して管理可能です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who is this for -->
+  <section class="panel guide-panel">
+    <h2><i class="fa-solid fa-users"></i> どんな人におすすめか</h2>
+    <ul class="audience-list">
+      <li><i class="fa-solid fa-bullhorn"></i> LPの企画・構成案を短時間で固めたい<strong>マーケター・広告運用者</strong></li>
+      <li><i class="fa-solid fa-pen-ruler"></i> マーケターの意図を正確に理解した上でデザインに着手したい<strong>Webデザイナー</strong></li>
+      <li><i class="fa-solid fa-briefcase"></i> クライアントへの提案資料として、論理的なLP設計根拠を示したい<strong>Web制作会社・コンサルタント</strong></li>
+      <li><i class="fa-solid fa-store"></i> 自社商品のLPを自分で作りたいが、構成の型が分からない<strong>事業者・個人事業主</strong></li>
+    </ul>
+  </section>
+
+  <!-- PDL model overview -->
+  <section class="panel guide-panel">
+    <h2><i class="fa-solid fa-diagram-project"></i> 「PDLモデル」とは</h2>
+    <p class="panel-desc">ユーザーが「買おう」と決断するまでの心理は、置かれた状況によって大きく異なります。この心理を3タイプに分類し、それぞれに適したLPの伝え方を体系化したのがPDLモデルです。</p>
+
+    <div class="model-summary-grid">
+      <div class="model-summary-card" style="--c:#dc2626; --cl:#fee2e2;">
+        <div class="msc-head"><i class="fa-solid fa-life-ring"></i> Pモデル</div>
+        <div class="msc-full">Problem-Solving（問題解決型）</div>
+        <p>悩みや不安を「今すぐ」解消したい層へ。「共感 → 原因特定 → 解決策の提示」で心理的防御を解く。</p>
+        <div class="msc-tag">例：Web集客支援、BtoBサービス、コンサルティング</div>
+      </div>
+      <div class="model-summary-card" style="--c:#7c3aed; --cl:#ede9fe;">
+        <div class="msc-head"><i class="fa-solid fa-star"></i> Dモデル</div>
+        <div class="msc-full">Desire-fulfillment（欲求充足型）</div>
+        <p>理想の未来や快楽を手に入れたい層へ。機能説明よりも「感情のスイッチ」を押す情緒的価値を優先。</p>
+        <div class="msc-tag">例：嗜好品、美容、レジャー、セミナー・メルマガ集客</div>
+      </div>
+      <div class="model-summary-card" style="--c:#0369a1; --cl:#e0f2fe;">
+        <div class="msc-head"><i class="fa-solid fa-balance-scale"></i> Lモデル</div>
+        <div class="msc-full">Latent demand（潜在的需要型）</div>
+        <p>専門性・信頼性を重視し慎重に比較検討する層へ。実績・資格・誠実な情報開示で「権威のロジック」を築く。</p>
+        <div class="msc-tag">例：法律相談、リスク対策、士業、高額BtoB商材</div>
+      </div>
+    </div>
+    <p class="guide-note"><i class="fa-solid fa-lightbulb"></i> どのモデルが正解かは、商品の価格帯・検討度や、ターゲットの購買動機（痛みを避けたいか／快楽を求めたいか／必要性に気づいて慎重に選びたいか）によって決まります。本アプリはこの判断をヒアリング内容から自動診断します。</p>
+  </section>
+
+  <!-- How to use -->
+  <section class="panel guide-panel">
+    <h2><i class="fa-solid fa-route"></i> 使い方（5ステップ）</h2>
+    <p class="panel-desc">トップ画面の「新規プロジェクトを始める」をクリックすると、以下の流れで進みます。各ステップの内容は承認するまで先に進まないため、迷わず作業できます。</p>
+
+    <ol class="usage-steps">
+      <li class="usage-step">
+        <div class="usage-step-num">1</div>
+        <div class="usage-step-body">
+          <h3><i class="fa-solid fa-comments"></i> ヒアリング</h3>
+          <p>商品・サービス名、USP（強み）、競合情報、ゴール、ターゲットペルソナ、価格帯・検討度、購買動機などを入力します。<strong>商品名／USP／ゴール／ペルソナは必須項目</strong>です。わかる範囲の情報でも診断は可能ですが、詳しく入力するほど診断とキャッチフレーズの精度が上がります。</p>
+        </div>
+      </li>
+      <li class="usage-step">
+        <div class="usage-step-num">2</div>
+        <div class="usage-step-body">
+          <h3><i class="fa-solid fa-magnifying-glass-chart"></i> PDLモデル診断・承認</h3>
+          <p>入力内容をもとに、P／D／Lそれぞれの適合度がパーセンテージで表示され、AIのおすすめモデルとその根拠（キーワードの一致・回答傾向）、参考成功事例が提示されます。おすすめのまま進めても、3モデルから任意に選び直しても構いません。決まったら「このモデルで承認」を押します。</p>
+        </div>
+      </li>
+      <li class="usage-step">
+        <div class="usage-step-num">3</div>
+        <div class="usage-step-body">
+          <h3><i class="fa-solid fa-file-lines"></i> LP構成戦略ドキュメントの確認・承認</h3>
+          <p>採用モデルに基づく「考え方・LP構成・設計チェックリスト」がドキュメントとして自動生成されます。ファーストビューのキャッチフレーズ案（4パターン）から気に入ったものを選択してください。内容に問題なければ「ドキュメントを承認」を押します。（ここで生成されたドキュメントは単体HTMLとしてダウンロードもできます）</p>
+        </div>
+      </li>
+      <li class="usage-step">
+        <div class="usage-step-num">4</div>
+        <div class="usage-step-body">
+          <h3><i class="fa-solid fa-object-group"></i> ワイヤーフレームの確認・承認</h3>
+          <p>承認済みの構成と選んだキャッチフレーズを反映したHTMLワイヤーフレームが表示されます。レイアウトのイメージを確認し、問題なければ「ワイヤーフレームを承認し、PNG化する」を押します。</p>
+        </div>
+      </li>
+      <li class="usage-step">
+        <div class="usage-step-num">5</div>
+        <div class="usage-step-body">
+          <h3><i class="fa-solid fa-circle-check"></i> 完了・ダウンロード</h3>
+          <p>ワイヤーフレームがPNG画像として生成されます。「PNGをダウンロード」でチームやデザイナーに共有できるほか、構成ドキュメントもHTML形式でダウンロード可能です。</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Save & resume -->
+  <section class="panel guide-panel">
+    <h2><i class="fa-solid fa-floppy-disk"></i> プロジェクトの保存と再開</h2>
+    <p>各ステップを進めるたびに、入力内容・診断結果・進行状況が自動的に保存されます。作業を中断した場合は、トップ画面の<strong>「保存済みプロジェクトを見る」</strong>から一覧を確認し、クリックすればその続きから作業を再開できます。複数の案件を同時に管理したい場合も、そのまま新規プロジェクトを追加してください。</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="panel guide-panel">
+    <h2><i class="fa-solid fa-circle-question"></i> よくある質問</h2>
+    <div class="guide-faq">
+      <div class="guide-faq-item">
+        <div class="gfq-q"><i class="fa-solid fa-q"></i> AIが提案したモデルと違うモデルを使いたい場合は？</div>
+        <p>STEP2の画面で、3つのモデルカードから任意のものをクリックして選び直すことができます。選び直した後に「承認」を押せば、以降のドキュメント・ワイヤーフレームはそのモデルに基づいて生成されます。</p>
+      </div>
+      <div class="guide-faq-item">
+        <div class="gfq-q"><i class="fa-solid fa-q"></i> キャッチフレーズはそのまま使えますか？</div>
+        <p>生成されるキャッチフレーズは、PDLモデルの心理特性に基づいたテンプレート案です。そのまま使うこともできますが、USPの具体性や数値の有無を確認し、実際の訴求力を高めるための最終調整を推奨します。</p>
+      </div>
+      <div class="guide-faq-item">
+        <div class="gfq-q"><i class="fa-solid fa-q"></i> 前のステップに戻って内容を修正できますか？</div>
+        <p>はい。各画面の「戻る」ボタンから前のステップに戻り、内容を修正できます。修正後に再度進めば、以降のドキュメントやワイヤーフレームにも反映されます。</p>
+      </div>
+      <div class="guide-faq-item">
+        <div class="gfq-q"><i class="fa-solid fa-q"></i> 出力したワイヤーフレームは、そのままデザインに使えますか？</div>
+        <p>ワイヤーフレームはレイアウトと情報設計の「型」を示すものであり、実際のデザイン（配色・画像・フォント等）は別途デザイナーによる制作が必要です。本アプリは企画・構成の合意形成を目的としています。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="guide-footer">
+    <p>本ガイドは『PDLモデル完全解説ガイド：成約率を最大化するランディングページ戦略』および『成果を創出するLP企画完全ガイド：マーケターとデザイナーが共通認識を持つべき「戦略的指針」』の内容に基づき作成されています。</p>
+    <a href="index.html" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> さっそくアプリを使ってみる</a>
+  </footer>
+
+</main>
+
+</body>
+</html>

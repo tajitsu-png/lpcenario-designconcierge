@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LPシナリオAI設計｜PDLモデルで作るランディングページ構成＆ファーストビュー提案アプリ</title>
+<meta name="description" content="PDLモデル（P/D/L）に基づき、LPの構成戦略ドキュメントとファーストビューのキャッチフレーズ、ワイヤーフレームを自動提案するツール。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header top-header-flex">
+  <div class="brand">
+    <i class="fa-solid fa-layer-group"></i>
+    <div>
+      <h1>LPシナリオAI設計コンシェルジュ</h1>
+      <p class="subtitle">PDLモデルに基づく成約率最大化のLP構成＆ファーストビュー提案アプリ</p>
+    </div>
+  </div>
+  <a href="guide.html" class="btn btn-outline guide-link"><i class="fa-solid fa-circle-question"></i> 使い方ガイド</a>
+</header>
+
+<main id="app-shell">
+
+  <nav class="step-indicator" id="step-indicator" aria-label="進行ステップ">
+    <div class="step" data-step="1"><i class="fa-solid fa-comments"></i><span class="step-text">ヒアリング</span></div>
+    <div class="step" data-step="2"><i class="fa-solid fa-diagram-project"></i><span class="step-text">モデル診断</span></div>
+    <div class="step" data-step="3"><i class="fa-solid fa-file-lines"></i><span class="step-text">構成ドキュメント</span></div>
+    <div class="step" data-step="4"><i class="fa-solid fa-object-group"></i><span class="step-text">ワイヤーフレーム</span></div>
+    <div class="step" data-step="5"><i class="fa-solid fa-circle-check"></i><span class="step-text">完了</span></div>
+  </nav>
+
+  <!-- STEP 0: Project list / start -->
+  <section class="panel" id="panel-start">
+    <h2><i class="fa-solid fa-folder-open"></i> プロジェクトを開始</h2>
+    <p class="panel-desc">新規にLP企画を始める、または保存済みのプロジェクトを再開できます。</p>
+    <div class="btn-row" style="justify-content:flex-start; margin-top:0;">
+      <button class="btn btn-primary" id="btn-new-project"><i class="fa-solid fa-plus"></i> 新規プロジェクトを始める</button>
+      <button class="btn btn-secondary" id="btn-load-projects"><i class="fa-solid fa-rotate"></i> 保存済みプロジェクトを見る</button>
+    </div>
+    <div id="projects-list" class="projects-list hidden"></div>
+  </section>
+
+  <!-- STEP 1: Hearing -->
+  <section class="panel hidden" id="panel-step-1">
+    <h2><i class="fa-solid fa-comments"></i> STEP1：ヒアリング</h2>
+    <p class="panel-desc">LP戦略の土台となる基本情報をお伺いします。わかる範囲でご入力ください（必須項目のみでも診断可能です）。</p>
+
+    <div class="form-grid">
+      <div class="form-field full">
+        <label>商品・サービス名<span class="req">*</span></label>
+        <input type="text" id="h-productName" placeholder="例）〇〇玄米通販セット">
+      </div>
+      <div class="form-field full">
+        <label>商品・サービスのユニークセリングポイント（USP）<span class="req">*</span></label>
+        <textarea id="h-usp" placeholder="例）契約農家直送・無農薬・特別栽培米で、白米よりも栄養価が高い玄米を初心者でも美味しく炊ける工夫つき"></textarea>
+      </div>
+      <div class="form-field">
+        <label>競合の商品・サービス</label>
+        <input type="text" id="h-competitor" placeholder="例）A社の玄米セット、B社の雑穀米">
+      </div>
+      <div class="form-field">
+        <label>競合LPのURL</label>
+        <input type="url" id="h-competitorUrl" placeholder="https://example.com/lp">
+      </div>
+      <div class="form-field full">
+        <label>ゴールや目的<span class="req">*</span></label>
+        <textarea id="h-goal" placeholder="例）在庫を一掃したい、月間受注件数を200件にしたい、大型BtoB受注を獲得したい　等"></textarea>
+      </div>
+      <div class="form-field full">
+        <label>ターゲットのペルソナ<span class="req">*</span></label>
+        <textarea id="h-persona" placeholder="例）40代女性、健康診断で血糖値を指摘され不安を感じている、忙しく調理に時間をかけられない"></textarea>
+      </div>
+      <div class="form-field full">
+        <label>ターゲットの核心的な関心事（悩み／理想／比較検討の軸）</label>
+        <input type="text" id="h-coreFocus" placeholder="例）血糖値の悩み／理想の美しい暮らし／導入実績の信頼性　など、当てはまるものを一言で">
+        <span class="hint">この一言がファーストビューのキャッチフレーズ生成に使われます</span>
+      </div>
+      <div class="form-field">
+        <label>スケジュール</label>
+        <input type="text" id="h-schedule" placeholder="例）2026年8月末公開希望">
+      </div>
+      <div class="form-field">
+        <label>CTAボタンで期待する行動</label>
+        <input type="text" id="h-ctaLabel" placeholder="例）今すぐ購入する／無料相談を申し込む">
+      </div>
+
+      <div class="form-field full">
+        <label>価格帯・検討度</label>
+        <div class="radio-group" id="h-priceRange"></div>
+      </div>
+      <div class="form-field full">
+        <label>ターゲットが最も強く感じている購買動機</label>
+        <div class="radio-group" id="h-motivation"></div>
+      </div>
+      <div class="form-field full">
+        <label>その他自由記述（既存の悩み・要望など）</label>
+        <textarea id="h-freeNotes" placeholder="ヒアリングで得られたその他の情報があれば記載してください"></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-back-to-start"><i class="fa-solid fa-arrow-left"></i> 戻る</button>
+      <button class="btn btn-primary" id="btn-to-diagnosis"><i class="fa-solid fa-magnifying-glass-chart"></i> PDLモデルを診断する</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: Diagnosis -->
+  <section class="panel hidden" id="panel-step-2">
+    <h2><i class="fa-solid fa-diagram-project"></i> STEP2：PDLモデル診断</h2>
+    <p class="panel-desc">ヒアリング内容から、Pモデル／Dモデル／Lモデルへの適合度を診断しました。内容をご確認のうえ、採用するモデルを決定してください。</p>
+
+    <div id="diagnosis-result"></div>
+
+    <h2 style="margin-top:34px;"><i class="fa-solid fa-hand-pointer"></i> モデルを選択・承認</h2>
+    <p class="panel-desc">診断結果と異なるモデルを選びたい場合は、下記から変更できます。</p>
+    <div class="model-choice-grid" id="model-choice-grid"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-back-to-1"><i class="fa-solid fa-arrow-left"></i> ヒアリングを修正</button>
+      <button class="btn btn-primary" id="btn-approve-model"><i class="fa-solid fa-check"></i> このモデルで承認し、ドキュメントを作成する</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: Document -->
+  <section class="panel hidden" id="panel-step-3">
+    <h2><i class="fa-solid fa-file-lines"></i> STEP3：LP構成戦略ドキュメント</h2>
+    <p class="panel-desc">採用モデルに基づく「考え方・構成・キャッチフレーズ案」をまとめました。ご確認・調整のうえ承認してください。</p>
+
+    <div class="form-field full" style="margin-bottom:20px;">
+      <label>キャッチフレーズを選択（ワイヤーフレームのファーストビューに反映されます）</label>
+      <div class="catchphrase-pick-list" id="catchphrase-pick-list"></div>
+    </div>
+
+    <div id="doc-container" style="border:1px solid var(--border); border-radius:12px; padding:26px; background:#fff;"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-back-to-2"><i class="fa-solid fa-arrow-left"></i> モデル診断に戻る</button>
+      <button class="btn btn-primary" id="btn-approve-doc"><i class="fa-solid fa-check"></i> ドキュメントを承認し、ワイヤーフレームを作成する</button>
+    </div>
+  </section>
+
+  <!-- STEP 4: Wireframe -->
+  <section class="panel hidden" id="panel-step-4">
+    <h2><i class="fa-solid fa-object-group"></i> STEP4：ワイヤーフレーム（HTML）</h2>
+    <p class="panel-desc">承認済みの構成に基づき、HTMLワイヤーフレームを生成しました。ご確認後、承認するとPNG画像として出力できます。</p>
+
+    <div id="wireframe-wrap"><div class="wireframe-page" id="wireframe-container"></div></div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-back-to-3"><i class="fa-solid fa-arrow-left"></i> ドキュメントに戻る</button>
+      <button class="btn btn-primary" id="btn-approve-wireframe"><i class="fa-solid fa-check"></i> ワイヤーフレームを承認し、PNG化する</button>
+    </div>
+  </section>
+
+  <!-- STEP 5: Complete -->
+  <section class="panel hidden" id="panel-step-5">
+    <h2><i class="fa-solid fa-circle-check"></i> STEP5：完了</h2>
+    <p class="panel-desc">PNGワイヤーフレームを生成しました。ダウンロードしてチームに共有しましょう。</p>
+
+    <div class="download-preview-wrap" id="png-preview-wrap"></div>
+
+    <div class="btn-row" style="justify-content:center;">
+      <button class="btn btn-primary" id="btn-download-png"><i class="fa-solid fa-download"></i> PNGをダウンロード</button>
+      <button class="btn btn-outline" id="btn-download-doc"><i class="fa-solid fa-file-arrow-down"></i> 構成ドキュメントをHTMLで保存</button>
+      <button class="btn btn-secondary" id="btn-restart"><i class="fa-solid fa-rotate-left"></i> 新しいプロジェクトを始める</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="loading-overlay" id="loading-overlay"><div class="spinner"></div><div id="loading-text">処理中...</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="js/pdl-data.js"></script>
+<script src="js/diagnosis.js"></script>
+<script src="js/doc-generator.js"></script>
+<script src="js/wireframe-generator.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
